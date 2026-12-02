@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -134,44 +133,58 @@ protect rights and promote justice in society.
 </section>
 
 <section>
+```html
 <h2>6. Think and Answer</h2>
+
 <p>1. What is law? Explain in your own words.</p>
-<textarea rows="3" style="width:100%" placeholder="Write your answer..."></textarea>
+<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
 <p>2. Why are laws necessary for society?</p>
-<textarea rows="3" style="width:100%" placeholder="Write your answer..."></textarea>
+<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
 <p>3. How do laws protect individual rights?</p>
-<textarea rows="3" style="width:100%" placeholder="Write your answer..."></textarea>
+<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
 </section>
 
 <section>
 <h2>7. Case Study</h2>
+
 <p>
 A person throws plastic waste into a public river.
 This causes pollution and harms people, animals
 and plants.
 </p>
+
 <p><b>Discuss:</b></p>
-<ol>
-<li>Why is this behaviour harmful?</li>
-<li>Why are environmental laws important?</li>
-<li>How can citizens protect the environment?</li>
-</ol>
-<textarea rows="4" style="width:100%" placeholder="Write your thoughts..."></textarea>
+
+<p>1. Why is this behaviour harmful?</p>
+<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
+<p>2. Why are environmental laws important?</p>
+<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
+<p>3. How can citizens protect the environment?</p>
+<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+
+```html
 </section>
 
 <section>
 <h2>Remember!</h2>
+
 <p>
 Law is an important instrument for maintaining order,
 protecting rights, promoting equality and achieving
 justice in society.
 </p>
+
 </section>
 
 </main>
 
 <footer>
-<p>Class 8 Science / Social Science Learning Resource</p>
+<p>Social Science Learning Resource</p>
 <p>Learn • Think • Understand • Respect the Law</p>
 </footer>
 
@@ -208,41 +221,65 @@ const quiz = document.getElementById("quiz");
 
 function renderQuiz() {
   quiz.innerHTML = "";
+
   questions.forEach((q,i) => {
+
     let html = `<p><b>${i+1}. ${q.q}</b></p>`;
+
     q.o.forEach((option,j) => {
-      html += `<label><input type="radio" name="q${i}" value="${j}">${option}</label>`;
+      html += `
+      <label>
+        <input type="radio" name="q${i}" value="${j}">
+        ${option}
+      </label><br>`;
     });
+
     quiz.innerHTML += html;
   });
 }
+
 renderQuiz();
 
 function checkQuiz() {
   let score = 0;
   let unanswered = false;
+
   questions.forEach((q,i) => {
+
     const selected = document.querySelector(
       `input[name="q${i}"]:checked`
     );
-    if (!selected) unanswered = true;
-    else if (Number(selected.value) === q.a) score++;
+
+    if (!selected) {
+      unanswered = true;
+    }
+    else if (Number(selected.value) === q.a) {
+      score++;
+    }
   });
+
   if (unanswered) {
+
     document.getElementById("result").textContent =
       "Please answer all questions first.";
+
     return;
   }
+
   document.getElementById("result").textContent =
     "Your score: " + score + "/" + questions.length +
-    (score >= 4 ? " - Excellent work!" :
-    " - Good effort! Review and try again.");
+    (score >= 4
+      ? " - Excellent work!"
+      : " - Good effort! Review and try again.");
 }
 
 function resetQuiz() {
+
   renderQuiz();
+
   document.getElementById("result").textContent = "";
 }
+
 
 const pairs = [
 ["Traffic laws","Road safety"],
@@ -254,23 +291,42 @@ const pairs = [
 const matching = document.getElementById("matching");
 
 pairs.forEach((p,i) => {
+
   matching.innerHTML += `
   <p><b>${p[0]}</b></p>
+
   <select id="m${i}">
+
     <option value="">Choose an answer</option>
-    ${pairs.map(x=>`<option>${x[1]}</option>`).join("")}
-  </select>`;
+
+    ${pairs.map(x =>
+      `<option>${x[1]}</option>`
+    ).join("")}
+
+  </select>
+  `;
 });
 
+
 function checkMatching() {
+
   let score = 0;
+
   pairs.forEach((p,i) => {
-    if (document.getElementById("m"+i).value === p[1])
+
+    if (
+      document.getElementById("m"+i).value === p[1]
+    ) {
       score++;
+    }
+
   });
+
   document.getElementById("matchResult").textContent =
     "Correct matches: " + score + "/" + pairs.length;
 }
 </script>
+
 </body>
 </html>
+```
