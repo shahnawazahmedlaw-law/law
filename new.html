@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nature and Concept of Law | Class 8</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  color: #243247;
+  margin: 0;
+  line-height: 1.6;
+}
+header {
+  background: #17365d;
+  color: white;
+  padding: 35px 20px;
+  text-align: center;
+}
+main {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 15px;
+}
+section {
+  background: white;
+  padding: 22px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0001;
+}
+h2 { color: #17365d; }
+button {
+  background: #176b87;
+  color: white;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin: 6px 3px;
+}
+button:hover { background: #10465b; }
+label { display: block; margin: 9px 0; }
+input[type=radio] { margin-right: 8px; }
+.result {
+  font-weight: bold;
+  margin-top: 12px;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #526174;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Understanding Law</h1>
+<h2 style="color:white">Nature and Concept of Law</h2>
+<p>Interactive Learning Worksheet | Class 8</p>
+</header>
+
+<main>
+
+<section>
+<h2>Learning Objectives</h2>
+<p>By completing this worksheet, students will be able to:</p>
+<ul>
+<li>Explain the meaning of law.</li>
+<li>Understand the nature and characteristics of law.</li>
+<li>Identify why laws are necessary in society.</li>
+<li>Understand the relationship between law and justice.</li>
+<li>Recognise the importance of rights and duties.</li>
+</ul>
+</section>
+
+<section>
+<h2>1. What is Law?</h2>
+<p>
+Law is a system of rules recognised and enforced by
+the state to regulate human behaviour, maintain order,
+protect rights and promote justice in society.
+</p>
+<h3>Examples of law in everyday life</h3>
+<ul>
+<li>Traffic laws promote road safety.</li>
+<li>Environmental laws protect nature.</li>
+<li>Laws against theft protect property.</li>
+<li>Equality laws help prevent discrimination.</li>
+</ul>
+</section>
+
+<section>
+<h2>2. Nature and Characteristics of Law</h2>
+<ol>
+<li><b>Universal application:</b> Laws apply to people within their relevant jurisdiction.</li>
+<li><b>Authoritative:</b> Laws are recognised and supported by the state.</li>
+<li><b>Regulatory:</b> Laws guide human behaviour.</li>
+<li><b>Promotes justice:</b> Laws provide ways to protect rights and resolve disputes.</li>
+<li><b>Dynamic:</b> Laws can change as society develops.</li>
+<li><b>Enforceable:</b> Laws can be enforced through recognised institutions.</li>
+</ol>
+</section>
+
+<section>
+<h2>3. Why Do We Need Laws?</h2>
+<ul>
+<li>To maintain peace and order.</li>
+<li>To protect life and property.</li>
+<li>To promote equality and fairness.</li>
+<li>To prevent harmful activities.</li>
+<li>To settle disputes peacefully.</li>
+<li>To protect vulnerable members of society.</li>
+</ul>
+</section>
+
+<section>
+<h2>4. Multiple Choice Quiz</h2>
+<p>Select one answer for each question.</p>
+<div id="quiz"></div>
+<button onclick="checkQuiz()">Submit Answers</button>
+<button onclick="resetQuiz()">Try Again</button>
+<div id="result" class="result" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>5. Match the Following</h2>
+<div id="matching"></div>
+<button onclick="checkMatching()">Check Answers</button>
+<div id="matchResult" class="result"></div>
+</section>
+
+<section>
+<h2>6. Think and Answer</h2>
+<p>1. What is law? Explain in your own words.</p>
+<textarea rows="3" style="width:100%" placeholder="Write your answer..."></textarea>
+<p>2. Why are laws necessary for society?</p>
+<textarea rows="3" style="width:100%" placeholder="Write your answer..."></textarea>
+<p>3. How do laws protect individual rights?</p>
+<textarea rows="3" style="width:100%" placeholder="Write your answer..."></textarea>
+</section>
+
+<section>
+<h2>7. Case Study</h2>
+<p>
+A person throws plastic waste into a public river.
+This causes pollution and harms people, animals
+and plants.
+</p>
+<p><b>Discuss:</b></p>
+<ol>
+<li>Why is this behaviour harmful?</li>
+<li>Why are environmental laws important?</li>
+<li>How can citizens protect the environment?</li>
+</ol>
+<textarea rows="4" style="width:100%" placeholder="Write your thoughts..."></textarea>
+</section>
+
+<section>
+<h2>Remember!</h2>
+<p>
+Law is an important instrument for maintaining order,
+protecting rights, promoting equality and achieving
+justice in society.
+</p>
+</section>
+
+</main>
+
+<footer>
+<p>Class 8 Science / Social Science Learning Resource</p>
+<p>Learn • Think • Understand • Respect the Law</p>
+</footer>
+
+<script>
+const questions = [
+{
+q:"What is the main purpose of law?",
+o:["Create confusion","Maintain order and justice","Encourage conflict"],
+a:1
+},
+{
+q:"Who makes laws in India at the national level?",
+o:["Parliament","Schools","Sports clubs"],
+a:0
+},
+{
+q:"Which characteristic means laws can change over time?",
+o:["Dynamism","Tradition","Punishment"],
+a:0
+},
+{
+q:"Which is an example of law in everyday life?",
+o:["Ignoring traffic signals","Following traffic rules","Damaging public property"],
+a:1
+},
+{
+q:"What is the supreme law of India?",
+o:["A newspaper","The Constitution of India","A school diary"],
+a:1
+}
+];
+
+const quiz = document.getElementById("quiz");
+
+function renderQuiz() {
+  quiz.innerHTML = "";
+  questions.forEach((q,i) => {
+    let html = `<p><b>${i+1}. ${q.q}</b></p>`;
+    q.o.forEach((option,j) => {
+      html += `<label><input type="radio" name="q${i}" value="${j}">${option}</label>`;
+    });
+    quiz.innerHTML += html;
+  });
+}
+renderQuiz();
+
+function checkQuiz() {
+  let score = 0;
+  let unanswered = false;
+  questions.forEach((q,i) => {
+    const selected = document.querySelector(
+      `input[name="q${i}"]:checked`
+    );
+    if (!selected) unanswered = true;
+    else if (Number(selected.value) === q.a) score++;
+  });
+  if (unanswered) {
+    document.getElementById("result").textContent =
+      "Please answer all questions first.";
+    return;
+  }
+  document.getElementById("result").textContent =
+    "Your score: " + score + "/" + questions.length +
+    (score >= 4 ? " - Excellent work!" :
+    " - Good effort! Review and try again.");
+}
+
+function resetQuiz() {
+  renderQuiz();
+  document.getElementById("result").textContent = "";
+}
+
+const pairs = [
+["Traffic laws","Road safety"],
+["Environmental laws","Protection of nature"],
+["Constitution","Supreme law of India"],
+["Equality before law","Equal legal protection"]
+];
+
+const matching = document.getElementById("matching");
+
+pairs.forEach((p,i) => {
+  matching.innerHTML += `
+  <p><b>${p[0]}</b></p>
+  <select id="m${i}">
+    <option value="">Choose an answer</option>
+    ${pairs.map(x=>`<option>${x[1]}</option>`).join("")}
+  </select>`;
+});
+
+function checkMatching() {
+  let score = 0;
+  pairs.forEach((p,i) => {
+    if (document.getElementById("m"+i).value === p[1])
+      score++;
+  });
+  document.getElementById("matchResult").textContent =
+    "Correct matches: " + score + "/" + pairs.length;
+}
+</script>
+</body>
+</html>
