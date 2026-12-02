@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nature and Concept of Law | Class 8</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -12,17 +14,20 @@ body {
   margin: 0;
   line-height: 1.6;
 }
+
 header {
   background: #17365d;
   color: white;
   padding: 35px 20px;
   text-align: center;
 }
+
 main {
   max-width: 850px;
   margin: 25px auto;
   padding: 15px;
 }
+
 section {
   background: white;
   padding: 22px;
@@ -30,7 +35,9 @@ section {
   border-radius: 12px;
   box-shadow: 0 2px 8px #0001;
 }
+
 h2 { color: #17365d; }
+
 button {
   background: #176b87;
   color: white;
@@ -39,14 +46,43 @@ button {
   border-radius: 7px;
   cursor: pointer;
   margin: 6px 3px;
+  font-size: 15px;
 }
+
 button:hover { background: #10465b; }
+
 label { display: block; margin: 9px 0; }
+
 input[type=radio] { margin-right: 8px; }
+
+textarea, select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px;
+  border: 1px solid #bdc9d6;
+  border-radius: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+textarea:focus, select:focus {
+  outline: 2px solid #176b87;
+}
+
 .result {
   font-weight: bold;
   margin-top: 12px;
 }
+
+.submit-written {
+  background: #198754;
+  padding: 13px 22px;
+  font-weight: bold;
+}
+
+.submit-written:hover { background: #126b40; }
+
 footer {
   text-align: center;
   padding: 20px;
@@ -54,6 +90,7 @@ footer {
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -133,18 +170,16 @@ protect rights and promote justice in society.
 </section>
 
 <section>
-```html
 <h2>6. Think and Answer</h2>
 
-<p>1. What is law? Explain in your own words.</p>
-<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+<label for="answer1">1. What is law? Explain in your own words.</label>
+<textarea id="answer1" rows="4" placeholder="Write your answer here..."></textarea>
 
-<p>2. Why are laws necessary for society?</p>
-<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+<label for="answer2">2. Why are laws necessary for society?</label>
+<textarea id="answer2" rows="4" placeholder="Write your answer here..."></textarea>
 
-<p>3. How do laws protect individual rights?</p>
-<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
-
+<label for="answer3">3. How do laws protect individual rights?</label>
+<textarea id="answer3" rows="4" placeholder="Write your answer here..."></textarea>
 </section>
 
 <section>
@@ -158,27 +193,29 @@ and plants.
 
 <p><b>Discuss:</b></p>
 
-<p>1. Why is this behaviour harmful?</p>
-<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+<label for="case1">1. Why is this behaviour harmful?</label>
+<textarea id="case1" rows="4" placeholder="Write your answer here..."></textarea>
 
-<p>2. Why are environmental laws important?</p>
-<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+<label for="case2">2. Why are environmental laws important?</label>
+<textarea id="case2" rows="4" placeholder="Write your answer here..."></textarea>
 
-<p>3. How can citizens protect the environment?</p>
-<textarea rows="4" style="width:100%" placeholder="Write your answer here..."></textarea>
+<label for="case3">3. How can citizens protect the environment?</label>
+<textarea id="case3" rows="4" placeholder="Write your answer here..."></textarea>
 
-```html
+<button class="submit-written" onclick="submitWrittenAnswers()">
+Submit Written Answers
+</button>
+
+<div id="writtenResult" class="result" aria-live="polite"></div>
 </section>
 
 <section>
 <h2>Remember!</h2>
-
 <p>
 Law is an important instrument for maintaining order,
 protecting rights, promoting equality and achieving
 justice in society.
 </p>
-
 </section>
 
 </main>
@@ -223,7 +260,6 @@ function renderQuiz() {
   quiz.innerHTML = "";
 
   questions.forEach((q,i) => {
-
     let html = `<p><b>${i+1}. ${q.q}</b></p>`;
 
     q.o.forEach((option,j) => {
@@ -231,7 +267,7 @@ function renderQuiz() {
       <label>
         <input type="radio" name="q${i}" value="${j}">
         ${option}
-      </label><br>`;
+      </label>`;
     });
 
     quiz.innerHTML += html;
@@ -245,24 +281,17 @@ function checkQuiz() {
   let unanswered = false;
 
   questions.forEach((q,i) => {
-
     const selected = document.querySelector(
       `input[name="q${i}"]:checked`
     );
 
-    if (!selected) {
-      unanswered = true;
-    }
-    else if (Number(selected.value) === q.a) {
-      score++;
-    }
+    if (!selected) unanswered = true;
+    else if (Number(selected.value) === q.a) score++;
   });
 
   if (unanswered) {
-
     document.getElementById("result").textContent =
       "Please answer all questions first.";
-
     return;
   }
 
@@ -274,12 +303,9 @@ function checkQuiz() {
 }
 
 function resetQuiz() {
-
   renderQuiz();
-
   document.getElementById("result").textContent = "";
 }
-
 
 const pairs = [
 ["Traffic laws","Road safety"],
@@ -291,42 +317,87 @@ const pairs = [
 const matching = document.getElementById("matching");
 
 pairs.forEach((p,i) => {
-
   matching.innerHTML += `
   <p><b>${p[0]}</b></p>
-
   <select id="m${i}">
-
     <option value="">Choose an answer</option>
-
     ${pairs.map(x =>
-      `<option>${x[1]}</option>`
+      `<option value="${x[1]}">${x[1]}</option>`
     ).join("")}
-
-  </select>
-  `;
+  </select>`;
 });
 
-
 function checkMatching() {
-
   let score = 0;
+  let unanswered = false;
 
   pairs.forEach((p,i) => {
-
-    if (
-      document.getElementById("m"+i).value === p[1]
-    ) {
-      score++;
-    }
-
+    const answer = document.getElementById("m"+i).value;
+    if (!answer) unanswered = true;
+    else if (answer === p[1]) score++;
   });
+
+  if (unanswered) {
+    document.getElementById("matchResult").textContent =
+      "Please complete all matches first.";
+    return;
+  }
 
   document.getElementById("matchResult").textContent =
     "Correct matches: " + score + "/" + pairs.length;
+}
+
+function submitWrittenAnswers() {
+  const fields = [
+    ["1. What is law?", "answer1"],
+    ["2. Why are laws necessary for society?", "answer2"],
+    ["3. How do laws protect individual rights?", "answer3"],
+    ["4. Why is this behaviour harmful?", "case1"],
+    ["5. Why are environmental laws important?", "case2"],
+    ["6. How can citizens protect the environment?", "case3"]
+  ];
+
+  const empty = fields.some(
+    field => !document.getElementById(field[1]).value.trim()
+  );
+
+  const result = document.getElementById("writtenResult");
+
+  if (empty) {
+    result.textContent =
+      "Please answer all six questions before submitting.";
+    return;
+  }
+
+  let content = "SOCIAL SCIENCE WORKSHEET - CLASS 8\n";
+  content += "Nature and Concept of Law\n\n";
+
+  fields.forEach(field => {
+    content += field[0] + "\n";
+    content += document.getElementById(field[1]).value.trim();
+    content += "\n\n";
+  });
+
+  const blob = new Blob([content], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "Class8_Law_Worksheet_Answers.txt";
+
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+
+  result.textContent =
+    "Your answers file has been downloaded successfully. Please send it to your teacher.";
 }
 </script>
 
 </body>
 </html>
-```
